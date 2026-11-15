@@ -7,9 +7,9 @@ description: 调用受用户配置约束：高自动、中先确认、低须明�
 
 调用前先读 `../xbskill/references/interaction-settings.md`，按用户已选调用强度和保存提示执行；仅点名外部技能或拒绝 XB 时退出，明确联合调用按共享协议保留收尾与保存。未初始化时只允许配置、说明与用户主动保存；即时安全支持优先，禁止代选。
 
-用户明确要求在未配置时了解环境，可作为配置引导的环境同步模块运行；只做问答和会话内整理，配置仍由xb-config办理。普通自然语言提到领导变化，先按调用门判断，再区分用户要办事还是要同步背景。
+用户明确要求在未配置时了解环境，可作为配置引导的环境同步模块运行；支持问答、材料读取与单独授权的本地文件梳理，结果先留当前会话，配置仍由xb-config办理。普通自然语言提到领导变化，先按调用门判断，再区分用户要办事还是要同步背景。
 
-直调先读 `../xbskill/references/contracts.md`、`../xbskill/references/resolution-standard.md`、`../xbskill/references/context-protocol.md` 与 [工作背景表单](references/environment-dialogue.md)。读取附件、查询公司、保存或续接时，分别读 `references/document-intake.md`、`references/company-research.md` 或 `references/continuation.md`。保存使用 `../xb-save/SKILL.md`，恢复使用 `../xb-memory/SKILL.md`。依赖缺失时报解析后的绝对路径并停止受影响步骤，禁止创建空档案替代。
+直调先读 `../xbskill/references/contracts.md`、`../xbskill/references/resolution-standard.md`、`../xbskill/references/context-protocol.md`、[工作背景表单](references/environment-dialogue.md) 与 [本地文件梳理协议](references/file-discovery.md)。读取附件、查询公司、保存或续接时，分别读 `references/document-intake.md`、`references/company-research.md` 或 `references/continuation.md`。保存使用 `../xb-save/SKILL.md`，恢复使用 `../xb-memory/SKILL.md`。依赖缺失时报解析后的绝对路径并停止受影响步骤，禁止创建空档案替代。
 
 ## 触发与核心模型
 
@@ -24,7 +24,7 @@ description: 调用受用户配置约束：高自动、中先确认、低须明�
 ## 每轮交互与条件分支
 
 1. 先复用本轮材料与已获准记录。按人、项目和组织核对日期与有效范围，只取能填当前表单的片段。
-2. 说明用途和文字、上传两种输入方式。按 environment-dialogue.md 显示完成度和当前一组问题；有任务缺口或用户指定组时先展示该组。收到材料先只读整理，未经核对的字段单独标明。
+2. 首次收集背景先按 file-discovery.md 提供自动梳理本机文件、指定资料、直接聊三个选择；已明确输入方式时直接沿用。自动梳理须先说明真实设备、范围、排除项和模型数据去向，取得明确授权后只读执行。整理完先二次确认，确认后按 environment-dialogue.md 显示完成度，只问尚缺的一组；有任务缺口或用户指定组时先展示该组。未核对字段单独标明。
 3. 接受部分、乱序回答、跳过、撤回和纠正。每轮更新实际字段和来源，再算完成度。必要时按用户明确同意的范围查询公开公司资料。
 4. 用户说暂停、结束或先办事时，立即停止表单并显示当前进度。已有任务直接恢复。保存遵循既有提醒档位和本次授权；缺路径或失败时说明实际情况，继续能安全执行的任务。即时安全支持优先。
 5. 用户说“继续工作背景”时按 continuation.md 恢复已确认、跳过和待核对项。没有可读记录时说明可用范围，让用户选要继续的组。

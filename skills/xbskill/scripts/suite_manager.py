@@ -569,7 +569,7 @@ def validate_configuration_guide(root: Path, errors: list[str]) -> None:
 def validate_context_intake(root: Path, errors: list[str]) -> None:
     if not (root / 'xb-context').is_dir():
         return
-    for name in ('environment-dialogue.md', 'document-intake.md', 'continuation.md', 'company-research.md'):
+    for name in ('environment-dialogue.md', 'document-intake.md', 'continuation.md', 'company-research.md', 'file-discovery.md'):
         if not (root / 'xb-context/references' / name).is_file():
             errors.append(f'context intake dependency missing: {name}')
     path = root / 'xb-context/references/environment-dialogue.md'

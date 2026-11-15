@@ -33,10 +33,15 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual([], self.errors())
 
     def test_missing_dependencies(self):
-        for name in ('document-intake.md', 'company-research.md', 'continuation.md'):
+        for name in ('document-intake.md', 'company-research.md', 'continuation.md', 'file-discovery.md'):
             with self.subTest(name=name):
                 (self.references / name).unlink()
                 self.assertIn(f'context intake dependency missing: {name}', self.errors())
+
+    def test_discovery_protocol_is_distributed(self):
+        rel = 'xb-context/references/file-discovery.md'
+        self.assertFalse(suite.is_local(rel))
+        self.assertIn(rel, suite.current_manifest(ROOT)['files'])
 
     def test_extra_row(self):
         end = '<!-- context-group-end -->'

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.26.0",
+  "version": "1.27.0",
   "files": {
     "xb-action/agents/openai.yaml": "59ea42349e520bea7dbeaceb40a38d975d8d3f46721ea532021f4ab19b5b97a8",
     "xb-action/SKILL.md": "0a5d33eed751b7f7fda897de7b15980c90bf41530ea00e47a52775a438904ebd",
@@ -36,7 +36,7 @@
     "xb-config/agents/openai.yaml": "d72535e4a69fec7fc909e576f19d0b512cb4e0cd1c4b9d86e970d17731dee5bc",
     "xb-config/references/config-contract.md": "badc56f024a35cc91f870e9b3ced657f280a455aa24f8765ffed91b920f2a16c",
     "xb-config/references/configuration-guide.md": "1c7a22cd16a4f9c4db80a209da844027d701f897d4e129be2dffeb28fe5e9f89",
-    "xb-config/references/onboarding-dialogue.md": "7aba71d7542ee6a29e82d95a58cc043056e189390384e2d8681587b76f851170",
+    "xb-config/references/onboarding-dialogue.md": "972c3e99b4778c00a05c29c4a5662ae22715f44afe10b1adfc91b705fb01fd0c",
     "xb-config/references/spirit-communication.md": "af3a6cdd4e8101c5a20a72d9e3e326d4666aed12291affbda1c9c386db4d4689",
     "xb-config/references/spirit-context.md": "dfb262e75827527516f8c50dc155446cd3d1ff75fd98c94073bb8ef58f961c74",
     "xb-config/references/spirit-mindset.md": "6147dc2cf90f0c7c386f0aaf0b4fb448486bfe57101ecb82aed232da94db910e",
@@ -50,11 +50,12 @@
     "xb-context/agents/openai.yaml": "a1a6db220e9e240bc9d2ee35a9c7a894b2e75aaeedb8aefc55f960e38f63a607",
     "xb-context/references/company-research.md": "ad6dd9a4a258c486ec652630837495d37d3f712cab2a08dcc653c1caf6399801",
     "xb-context/references/continuation.md": "e3aa2ae9ee9c50af50cdd986b7188dc5eba4d3078f0de2883e9bc66490b8af6a",
-    "xb-context/references/document-intake.md": "0d9f88f0906a3175403a5f7c5ff5e84b6a69fcce90a37896b4a37c726d0e31d7",
-    "xb-context/references/environment-dialogue.md": "641e374812d71b65c68700ff257782793f18a331baa791a80f15dccd3b6baf0e",
+    "xb-context/references/document-intake.md": "058f6ead1f1c87a4c3b17c95be8b76afbbbe27b1a6156e9d55d0bd5387416b20",
+    "xb-context/references/environment-dialogue.md": "64d9b972288d93a90db569595d0e73a083faf2352e58d29697039250d29da8d3",
+    "xb-context/references/file-discovery.md": "b061e2fc1df24b4105a3ccdb445660484a25e63f7bd4d5c6128cfc6ce244feda",
     "xb-context/scripts/test_context.py": "bbe99f2808ffcd8bf0db4e0cd4b448333edd3044c19c733ede313ba797bea92e",
-    "xb-context/scripts/test_context_intake.py": "03fd824264618ceff519880894ed65f7543d11efa8aa0ee186ff061429039c31",
-    "xb-context/SKILL.md": "41db36fe10b04e5d46684539b84accf15366c77f1b56c67ab874d27b9f59ff87",
+    "xb-context/scripts/test_context_intake.py": "bbc5fce24464388103a19e7974348df616ceaa702b900783528d7c27f07ac047",
+    "xb-context/SKILL.md": "b1893f4038908522735db784b1b0253a4ec174197f5702d279ff4455eae348c2",
     "xb-data/agents/openai.yaml": "a5a99b1442c4e5b06455ed4899e67a2e670079bdc72e9c6625dde5a10d4648ee",
     "xb-data/SKILL.md": "8f51c8e1ce51d0910aa612eeb4ac6311372724314c31aa660cd147b1d2dc7af1",
     "xb-decision/agents/openai.yaml": "9fb40ab3d48133c46f8ad5ad20959dfc57500310d4163ce400bd3777ef397ab0",
@@ -171,7 +172,7 @@
     "xbskill/references/common-scenarios.md": "e0f344f23948b3a8b2f9b0e5e5390997732b2fd5bd1248067461a3b1d045f8c4",
     "xbskill/references/community-support.md": "a6f3943bf3d7fa58cef0cd3f6cf2a06f42d18577209ee7b49a8bfc7027b617b4",
     "xbskill/references/context-protocol.md": "efbf6e6b65ce8bf81e9d3fc685bcaac0bff32f69bb8ab9e5551c2cf6e1b12358",
-    "xbskill/references/contracts.md": "12cc701a648b8c91d2122bef3f231211809efe9d9740127af82dec21aedbc650",
+    "xbskill/references/contracts.md": "f34eac8efe2aceb9d20d6a6ab0b52ec359bcfc0cabf21815ce5c77ac2f49dd63",
     "xbskill/references/data-conclusion-review.md": "de0939ad66e9352591c71a430ca2b8a00daa8935f35aab626ce2cd412cb7a9ee",
     "xbskill/references/data-work-specialties.md": "dd6e85322ea77f769ca7fe710f1e5ac6f495d6a2c4ff6ef929927cb13e111b0d",
     "xbskill/references/dbs-reuse-case.md": "591c037709463f95b6480ca78b730a0a4fb5e6b0d6feb68da2e3e3c5529edd8f",
@@ -299,11 +300,11 @@
     "xbskill/references/workplace-regression.md": "8e686ff576d282e8c8a08eed94cdbd096dff631777557e576230ebde6483b73b",
     "xbskill/scripts/forward_test.py": "e4ff146ca9191d60a0efa2f312e5e1a837881351e50adcc8235a0ea06bbb9747",
     "xbskill/scripts/knowledge_manager.py": "386eaf5b55959eed1707ea72c3850d10fd425489791deb73db08676db9a9d959",
-    "xbskill/scripts/suite_manager.py": "8d4970fdeea7a86ee548a4dfb02e8730388f3264fb78da0dd12e1f30cba69d69",
+    "xbskill/scripts/suite_manager.py": "a2f166f6c17f97b71acec2a9d1267d6b7d5e13aad79443bab6d4897c4c13a763",
     "xbskill/scripts/test_manifest_recovery.py": "4d46692b8c9a99eba108b89e41f5d56a88b1195f8c3a0db03abc24402b26817e",
     "xbskill/scripts/test_workplace_evidence.py": "c891942ee2a7edea66e93efc2c2bc0a9ee72a7277ec0f1776ad574dc3685a250",
     "xbskill/scripts/workplace-evidence.py": "793cb9b4005f182af702d59f4814acf4e2f19d32a73dafc545e4eaecb92291d8",
     "xbskill/SKILL.md": "07ba308eaf2999ac83a8ac4c3f53568fd2cca1eb7e7dc1d066290177a07b0a08",
-    "xbskill/VERSION": "acef448c3973160e815171b20f8788735d99b01e7bf551b3619bbde1ae1db7a8"
+    "xbskill/VERSION": "7ef1ea58fece676ff7345f6edac427e671daf20f0d7499ef2e42ada241d4fe24"
   }
 }
