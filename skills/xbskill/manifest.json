@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.28.0",
+  "version": "1.28.1",
   "files": {
     "xb-action/agents/openai.yaml": "59ea42349e520bea7dbeaceb40a38d975d8d3f46721ea532021f4ab19b5b97a8",
     "xb-action/SKILL.md": "0a5d33eed751b7f7fda897de7b15980c90bf41530ea00e47a52775a438904ebd",
@@ -155,7 +155,7 @@
     "xb-triage/agents/openai.yaml": "3447c48cfe7e07a660de4478b838a67ecc0a091fb5a910daffd85d15e77325a2",
     "xb-triage/SKILL.md": "5eb3300124fa4155dc465af9c5e671be222821c98e60c45f85518dfc4deb0479",
     "xb-update/agents/openai.yaml": "6d8b4da493e6a34edffdf5f20ddbdc44ad6f1218ea1e658d16d910a9847c82f6",
-    "xb-update/references/shared-installation.md": "d07cbefffd17538c8f69df6b04291ca0b9f83cb26694e8864c0d5acb1e810f0f",
+    "xb-update/references/shared-installation.md": "64d1a3d01748a0decdc9ec749e663b6db892c08334193130bd20155bf1bfbd8c",
     "xb-update/SKILL.md": "b9c52edbf9d973564b9b3960623c802d70e52387921d3743511aaccdd8c33544",
     "xb-upward/agents/openai.yaml": "4c86e8d87f260b5a919b363615aa8800e906a5da100b6350881ebb604caf5875",
     "xb-upward/SKILL.md": "06d7640d66891c29592385cbad5112523fd03a98b8b1ce34f07e49c414070d69",
@@ -303,11 +303,11 @@
     "xbskill/scripts/installation_manager.py": "b79da3644dbcddbdf2390754756eb013e199902d207498158a47c26980bafce7",
     "xbskill/scripts/knowledge_manager.py": "386eaf5b55959eed1707ea72c3850d10fd425489791deb73db08676db9a9d959",
     "xbskill/scripts/suite_manager.py": "a2f166f6c17f97b71acec2a9d1267d6b7d5e13aad79443bab6d4897c4c13a763",
-    "xbskill/scripts/test_installation_manager.py": "8a43fb8c45c276ba90750b0974abae381afe37c0e7147475635d5278df38164a",
+    "xbskill/scripts/test_installation_manager.py": "cb0853547d3dc98b28fa87ec14eb578dccdd7b976106ff32ffb85f66d19abc7d",
     "xbskill/scripts/test_manifest_recovery.py": "4d46692b8c9a99eba108b89e41f5d56a88b1195f8c3a0db03abc24402b26817e",
     "xbskill/scripts/test_workplace_evidence.py": "c891942ee2a7edea66e93efc2c2bc0a9ee72a7277ec0f1776ad574dc3685a250",
     "xbskill/scripts/workplace-evidence.py": "793cb9b4005f182af702d59f4814acf4e2f19d32a73dafc545e4eaecb92291d8",
     "xbskill/SKILL.md": "07ba308eaf2999ac83a8ac4c3f53568fd2cca1eb7e7dc1d066290177a07b0a08",
-    "xbskill/VERSION": "229394bb3bac6e15d186324b7cbc90560803df8d7ee438a584118c4821b44e93"
+    "xbskill/VERSION": "31c9525089ad10127b6ac3c4eeb1e0cd77640b067bb181180cfb3aa59ee32fd9"
   }
 }

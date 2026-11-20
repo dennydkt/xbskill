@@ -19,7 +19,9 @@ SCRIPT = Path(manager.__file__)
 class InstallationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="xb-install-receiver-")
-        self.root = Path(self.temp.name)
+        # macOS exposes its temporary directory through /var -> /private/var.
+        # Fixtures use physical paths, matching the production path contract.
+        self.root = Path(self.temp.name).resolve()
         self.source = self.root / "source with spaces"
         self.host = self.root / "host" / "skills"
         self.host.parent.mkdir()
