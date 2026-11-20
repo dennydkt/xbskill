@@ -2,7 +2,7 @@
 
 > XBSKILL 帮你搞定难搞的同事、拆解复杂的问题，用 IT 手段解决重复劳动。说「保存对话」，下次可以接着本地工作进度做。还有个日常工作中可能会用到的运势小助手。
 
-[![Version](https://img.shields.io/badge/version-1.27.0-2563EB.svg?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-1.28.0-2563EB.svg?style=flat-square)](VERSION)
 [![skills.sh](https://skills.sh/b/dennydkt/xbskill)](https://skills.sh/b/dennydkt/xbskill)
 [![License](https://img.shields.io/badge/license-AGPL%20%2B%20CC%20BY--NC--SA-16A34A.svg?style=flat-square)](LICENSE)
 
@@ -13,6 +13,8 @@
 想把重复工作做成小软件，可以说“帮我做一个能在这台电脑上运行的 Excel 处理工具”。xb-it 会引导确认需求、界面样式和运行方式，确认后开发、测试并打包。实际制作需要宿主具有文件与执行工具；交付说明会列明已验证的电脑环境和待验证项。
 
 ## 安装
+
+在多款 Agent 中使用时，可以让 AI 按[共享安装说明](skills/xb-update/references/shared-installation.md)登记一处长期保存位置，并检查各客户端入口。更新后继续使用同一份记录核对；已有独立副本先保留并比较。只安装在一个客户端时保持该范围。
 
 ### WorkBuddy
 

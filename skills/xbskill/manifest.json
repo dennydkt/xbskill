@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.0",
+  "version": "1.28.0",
   "files": {
     "xb-action/agents/openai.yaml": "59ea42349e520bea7dbeaceb40a38d975d8d3f46721ea532021f4ab19b5b97a8",
     "xb-action/SKILL.md": "0a5d33eed751b7f7fda897de7b15980c90bf41530ea00e47a52775a438904ebd",
@@ -154,8 +154,9 @@
     "xb-talk/SKILL.md": "1586a002f66135c44f83f3860d2284bfa7809574eb2a82843ce233fe85ea67e3",
     "xb-triage/agents/openai.yaml": "3447c48cfe7e07a660de4478b838a67ecc0a091fb5a910daffd85d15e77325a2",
     "xb-triage/SKILL.md": "5eb3300124fa4155dc465af9c5e671be222821c98e60c45f85518dfc4deb0479",
-    "xb-update/agents/openai.yaml": "31b6a9b6a199b60eec0a1e9dc3aa68b421f9012d35cd8ee91de6d2dc40566095",
-    "xb-update/SKILL.md": "d1c8868ff88f2aee760cf29f5663b31e7fe1cca876ecbe8dbe387291f8a0831a",
+    "xb-update/agents/openai.yaml": "6d8b4da493e6a34edffdf5f20ddbdc44ad6f1218ea1e658d16d910a9847c82f6",
+    "xb-update/references/shared-installation.md": "d07cbefffd17538c8f69df6b04291ca0b9f83cb26694e8864c0d5acb1e810f0f",
+    "xb-update/SKILL.md": "b9c52edbf9d973564b9b3960623c802d70e52387921d3743511aaccdd8c33544",
     "xb-upward/agents/openai.yaml": "4c86e8d87f260b5a919b363615aa8800e906a5da100b6350881ebb604caf5875",
     "xb-upward/SKILL.md": "06d7640d66891c29592385cbad5112523fd03a98b8b1ce34f07e49c414070d69",
     "xb-wellbeing/agents/openai.yaml": "84542846b2dcc7a5f65a21285c71e8539dc6453ef484319860c072ceef810560",
@@ -191,7 +192,7 @@
     "xbskill/references/role-context-model.md": "5c48a46ba6b6d544d06048e4299ca22250efafe6b0713302528aebbb0fb1dec0",
     "xbskill/references/role-specialty-regression.md": "2679beabb401c4ed44cbbcd5b153c224ac0f44292e41405e96caf872914af65a",
     "xbskill/references/routing.md": "c602f829551134940a29a8156cdfcd02265fbddd7af14c700bbc5cfcaf997258",
-    "xbskill/references/runtime-compatibility.md": "bef88b99f143d903ea37fbc14ff6e79d4b3e818fe91ed30e50f44174cc7e73a0",
+    "xbskill/references/runtime-compatibility.md": "0d31ee8fa0460aba9d7512e9e82be5fd0b896ca6ed7f52d0aa0ac9013c9e9a7b",
     "xbskill/references/session-memory-protocol.md": "b611c1ce65b50c9f96c07765a54095c0dc2b1f54932db3d01763f3afd1f5bed9",
     "xbskill/references/specialist-regression.md": "22f1cb84de3bd882a2e6b64b7b21632182a4dfca6ba2160b957d81d516ae1fc7",
     "xbskill/references/specialist-rewrite-method.md": "a5d65b86a080933c3175240ef511bd5729b674ccd7d601dcbb1384bbf13eab4d",
@@ -298,13 +299,15 @@
     "xbskill/references/work-state-intake.md": "375bd8e2e50ce322bbcf4a8009259e4192eabf3b9d3634a2fd119323e7c4bd49",
     "xbskill/references/workplace-evidence-review.md": "855682a074be4de55ee0dbe1f89ca4676fc41d22d0eae9ffb01e1c80d94bbc37",
     "xbskill/references/workplace-regression.md": "8e686ff576d282e8c8a08eed94cdbd096dff631777557e576230ebde6483b73b",
-    "xbskill/scripts/forward_test.py": "e4ff146ca9191d60a0efa2f312e5e1a837881351e50adcc8235a0ea06bbb9747",
+    "xbskill/scripts/forward_test.py": "ec5fc5e345b1183d2f98c87ae371bda2ded01350c03bc435cae31e7503148c83",
+    "xbskill/scripts/installation_manager.py": "b79da3644dbcddbdf2390754756eb013e199902d207498158a47c26980bafce7",
     "xbskill/scripts/knowledge_manager.py": "386eaf5b55959eed1707ea72c3850d10fd425489791deb73db08676db9a9d959",
     "xbskill/scripts/suite_manager.py": "a2f166f6c17f97b71acec2a9d1267d6b7d5e13aad79443bab6d4897c4c13a763",
+    "xbskill/scripts/test_installation_manager.py": "8a43fb8c45c276ba90750b0974abae381afe37c0e7147475635d5278df38164a",
     "xbskill/scripts/test_manifest_recovery.py": "4d46692b8c9a99eba108b89e41f5d56a88b1195f8c3a0db03abc24402b26817e",
     "xbskill/scripts/test_workplace_evidence.py": "c891942ee2a7edea66e93efc2c2bc0a9ee72a7277ec0f1776ad574dc3685a250",
     "xbskill/scripts/workplace-evidence.py": "793cb9b4005f182af702d59f4814acf4e2f19d32a73dafc545e4eaecb92291d8",
     "xbskill/SKILL.md": "07ba308eaf2999ac83a8ac4c3f53568fd2cca1eb7e7dc1d066290177a07b0a08",
-    "xbskill/VERSION": "7ef1ea58fece676ff7345f6edac427e671daf20f0d7499ef2e42ada241d4fe24"
+    "xbskill/VERSION": "229394bb3bac6e15d186324b7cbc90560803df8d7ee438a584118c4821b44e93"
   }
 }

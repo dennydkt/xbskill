@@ -42,6 +42,8 @@ python -B path\to\script.py
 
 ## Skills CLI 与遥测
 
+多个 Agent 的安装位置及更新收尾按 `../../xb-update/references/shared-installation.md` 执行。Skills CLI 完成获取或安装后仍核对实际源与入口，登记后的更新使用同一记录；第三方安装器创建的实体副本先保留并报告。此检查只覆盖用户选定的入口。
+
 xbskill 运行期不包含账号、遥测或回传。Skills CLI 是独立的上游安装器，其默认行为由上游版本决定。公开安装与更新命令必须显式设置 `DISABLE_TELEMETRY=1`；用户主动选择其他设置时，以用户决定为准。
 
 ```bash
