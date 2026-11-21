@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.29.1",
+  "version": "1.29.2",
   "files": {
     "xb-action/agents/openai.yaml": "59ea42349e520bea7dbeaceb40a38d975d8d3f46721ea532021f4ab19b5b97a8",
     "xb-action/SKILL.md": "0a5d33eed751b7f7fda897de7b15980c90bf41530ea00e47a52775a438904ebd",
@@ -36,7 +36,7 @@
     "xb-config/agents/openai.yaml": "d72535e4a69fec7fc909e576f19d0b512cb4e0cd1c4b9d86e970d17731dee5bc",
     "xb-config/references/config-contract.md": "badc56f024a35cc91f870e9b3ced657f280a455aa24f8765ffed91b920f2a16c",
     "xb-config/references/configuration-guide.md": "1c7a22cd16a4f9c4db80a209da844027d701f897d4e129be2dffeb28fe5e9f89",
-    "xb-config/references/onboarding-dialogue.md": "f59606f52e29e6eb798443929285069dc18ee5ad1c1aec6e9329b7b9ff908d4b",
+    "xb-config/references/onboarding-dialogue.md": "ba052b62edd9008b4ce275b4b9b9d11dc43ee4e8278b498b5e9f61f01eac15a1",
     "xb-config/references/spirit-communication.md": "af3a6cdd4e8101c5a20a72d9e3e326d4666aed12291affbda1c9c386db4d4689",
     "xb-config/references/spirit-context.md": "dfb262e75827527516f8c50dc155446cd3d1ff75fd98c94073bb8ef58f961c74",
     "xb-config/references/spirit-mindset.md": "6147dc2cf90f0c7c386f0aaf0b4fb448486bfe57101ecb82aed232da94db910e",
@@ -181,10 +181,10 @@
     "xbskill/references/finance-marketing-specialties.md": "8f54c2115d5b6bbaba831d84b767b4dd1c86109d2ee78e1b3b962473a9d40ffb",
     "xbskill/references/function-work-specialties.md": "636dc9ef1bf880d07e7f42cadd3c8d058118bc33bd8e631a0b74ef03684294f9",
     "xbskill/references/goal-help-model.md": "614f04ebb115259c94e902f4acc8ece33fbc77d9a7eb23a02bdab422ea321080",
-    "xbskill/references/industry-context.md": "5b0f23ca44014b121ee9467db8e65bf73d07dddcbdd8b67567fdc8395ef8fae7",
+    "xbskill/references/industry-context.md": "ff093ed48cfeb677d525838e939fdfb25570c2cf5b149f8c675843780429ba69",
     "xbskill/references/industry-survey.md": "44979acf619dc95db86c3a6237aa5911ff8faaa7cbee29de5f1466535be9a60b",
     "xbskill/references/intellectual-capabilities.md": "3a6458001f250a09f79d764a2a5b67c43572e17dbb3953efc204c83fa1269c6e",
-    "xbskill/references/interaction-settings.md": "a676d527097ca65d508cfc77bdf22ddadead1d0a647149c258ea786af9da717e",
+    "xbskill/references/interaction-settings.md": "e5a0953e8e93541a4c9cc6ed92928f6ff0186826b45169c4ef3f6f23b069e272",
     "xbskill/references/knowledge-source-protocol.md": "73042d73d1222f93d80646c65af3535d72d9481914d394bf11e773089f45c280",
     "xbskill/references/knowledge-source.schema.json": "d0fc27d444d249c8fcf7cdbe36f09739551199f5a9960730220039c69a7b7c19",
     "xbskill/references/literature-selection.md": "8c5aceef38cb747ad73304926d1ad5256d365be4804723eee48167b1c57aa2e7",
@@ -206,7 +206,7 @@
     "xbskill/references/system-design.md": "bdd8a6499fe66558b3fa3b6910d191cfb3d73a307c63f53b7a4a6409153b83dc",
     "xbskill/references/task-domain-patterns.md": "966a56e221be84d5e853ceaba1542b1a061ebeb6bef6ca220d0cc3ec8c9e9b8e",
     "xbskill/references/topic-coordinates.md": "9ea953f2259f146184e026a50490c534ccafd8b9946fe714c46b7c9860b76fa4",
-    "xbskill/references/user-guide.md": "becb0d4333e381e7301df98754cd5814d54b95a6ff3a2d2ca967490ed46a8d03",
+    "xbskill/references/user-guide.md": "d7a972ac1ef56ece6d14f2ffb678ad6ddc91648fcc2bfcdee04f662353af5cf1",
     "xbskill/references/v0.5-blind-core-raw.md": "7dabc2e657329765368cfd8e7367d4bd66f3c0e44b9781d98632762b30114d13",
     "xbskill/references/v0.5-blind-people-raw.md": "26b4b4fdc2a3e1e43916ff79cbbc86c7ac09e9a5d23e25d087dc060e68b92312",
     "xbskill/references/v0.5-blind-task-raw.md": "e315d8ee8f61d379ad96d39b361b10083ef69a2cf1c0f286b24de267ace114c7",
@@ -313,6 +313,6 @@
     "xbskill/scripts/test_workplace_evidence.py": "c891942ee2a7edea66e93efc2c2bc0a9ee72a7277ec0f1776ad574dc3685a250",
     "xbskill/scripts/workplace-evidence.py": "793cb9b4005f182af702d59f4814acf4e2f19d32a73dafc545e4eaecb92291d8",
     "xbskill/SKILL.md": "e454366f4ee2fbe561643a1fd8b0a796ba3e0f6c4889ce60d217a5718e8c542e",
-    "xbskill/VERSION": "81996ae8037bb61131878676a822f5488b34fc06807589e4214fab0b459a3673"
+    "xbskill/VERSION": "dec4e2d90e051e5c87060cbd6adc3587d13341455a6da0e7b8006219d622f144"
   }
 }
