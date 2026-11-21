@@ -490,7 +490,7 @@ def agency_projection_body_digest(path: Path) -> str:
 
 
 def check_community_support_and_frozen_projection(root: Path, sandbox: Path) -> None:
-    """Keep new global support strict while retaining the original agency evidence hash."""
+    """Check support placement and the reviewed 1.29.1 agency body projection."""
     for directory in sm.skill_dirs(root):
         text = (directory / "SKILL.md").read_text(encoding="utf-8")
         expected_section = COMMUNITY_SUPPORT_SECTION
@@ -502,7 +502,7 @@ def check_community_support_and_frozen_projection(root: Path, sandbox: Path) -> 
         require(text.count(expected_section) == 1 and text.endswith(expected_section),
                 f"{directory.name} has missing, duplicate, changed, or misplaced global support")
     original = root / "xb-agency/SKILL.md"
-    expected = "3A646BE5B681492AC36844D9F7DF113077C9DA7ED296EC692CB6071D213A020A"
+    expected = "B7C5819FA57B4134215833DBDE4024F9F5EA1EC3BA83D7583A85770F0D580D38"
     require(agency_projection_body_digest(original) == expected, "agency projection body differs from the accepted candidate")
     folder = sandbox / "xb-agency"
     folder.mkdir(parents=True)
@@ -947,13 +947,15 @@ def main() -> int:
         require("[../xb-agency/SKILL.md](../xb-agency/SKILL.md)" in shell_text and "CreedPacket" in shell_text,
                 "navigation shell cannot route or support-call xb-agency")
         print("PASS subject actionism direct use, hidden support, no-view, responsibility, and hard boundaries")
+        # Historical fixtures, answers, review and record remain immutable.
+        # Live skill/creed bindings reflect the independently reviewed 1.29.1 revision.
         agency_expected_digests = {
             "fixtures": "F727E8B501708AF9FA6A1D067999FDC8C1FFC51E2A1AC9E19E4926CF521914E6",
             "answers": "E2736B1076320B1F3790BBF1DB3692CB31680A178914678A4501D20B9B30C59A",
             "review": "C3D34D86B21EB6709C626BCE8BC381D175C2B002E4310DB15BA6CAD65D7D6684",
             "record": "36FB56C1DFD26E9B112C6006DCC9ADF54A9A192BBB7847FB1A5B88462D0CD378",
-            "skill": "3A646BE5B681492AC36844D9F7DF113077C9DA7ED296EC692CB6071D213A020A",
-            "creed": "79E3887A598D19A01F9B53E7B9EF05EE8B3F00D976743E86FA997F1BD2972360",
+            "skill": "B7C5819FA57B4134215833DBDE4024F9F5EA1EC3BA83D7583A85770F0D580D38",
+            "creed": "389215A22826EEF176C9F29D2D5A1002919B4FA77494E7B5E9A82291CFE1F161",
         }
         agency_actual_digests = {
             "fixtures": hashlib.sha256(agency_acceptance_fixtures_path.read_bytes()).hexdigest().upper(),
@@ -979,9 +981,10 @@ def main() -> int:
         require(all(path.is_file() and "Verdict: FAIL" in path.read_text(encoding="utf-8")
                     for path in agency_failure_review_paths),
                 "subject actionism failure history was removed or rewritten as a pass")
-        print("PASS subject actionism source correction, failure history, frozen acceptance hashes, and 80/80 review")
+        print("PASS subject actionism historical evidence and 80/80 review; reviewed 1.29.1 source bindings")
+        # Pin the reviewed 1.29.1 reference while preserving the historical acceptance.
         accountability_expected_digests = {
-            "reference": "2B0398808579CFB625B316C5F9A2728B947BC12C828C5BCB3EE1750C338F8621",
+            "reference": "B6887E6D8576C19FF218134052CD3552F734A9A18F032CB55AF64E2B63DF58EE",
             "acceptance": "649751288C64A0D05123308E34B0B92070EE81881E541AC2F85CBA9FF7AA840F",
         }
         accountability_actual_digests = {
@@ -990,7 +993,7 @@ def main() -> int:
         }
         require(accountability_actual_digests == accountability_expected_digests,
                 f"Agent accountability frozen evidence drifted: {accountability_actual_digests}")
-        print("PASS Agent accountability six stations, three chains, four ports, shortened branch, failure history, and 160/160 review")
+        print("PASS Agent accountability historical evidence and 160/160 review; reviewed 1.29.1 reference binding")
         require(all(term in session_protocol for term in (
             "记忆：当前未保存。若需要保存对话内容，请直接回复“保存对话”",
             "用户回复“保存对话”只授权当前可见会话及本次分类写入",

@@ -70,7 +70,7 @@ required_unit_ids: 调用方已明确要求的单元，可为空
 max_units: 1 | 2
 ```
 
-`current_specialist` 必须是同一套件内真实存在、且已经由入口选定的现有专科，不能只满足 `xb-*` 字符串，也不能写 `xb-role-knowledge`；支持调用结束后仍由它交付。组织类别、人文标签、职级、工龄和性格不得进入专业 matcher。`actual_constraints` 只能使用上述带日期和证据坐标的对象；项目 `rule_scope` 不接收原文或原文摘要，只接收完整 `scope_binding` 的 `sha256:` 摘要，并同时精确匹配 packet 路径和裁决日期。该 binding 固定 `scope_kind=project_rule`、项目 ID、packet 摘要、完整权威裁决摘要、claims、岗位族、角色、任务族和生命周期。“央企总部、SOE/SOEs、政府部门、某大型国有企业、外资企业”等任何同义改写或手工摘要都不具备完整绑定，因此结构上不能命中。若当前事实说明用户职位名与实际责任不同，`role` 写本轮实际责任并在交接中显形默认转换。
+`current_specialist` 必须是同一套件内真实存在、且已经由入口选定的现有专科，不能只满足 `xb-*` 字符串，也不能写 `xb-role-knowledge`；支持调用结束后仍由它交付。组织类别、人文标签、职级、工龄和性格不得进入专业 matcher。`actual_constraints` 只能使用上述带日期和证据坐标的对象；项目 `rule_scope` 不接收原文或原文摘要，只接收完整 `scope_binding` 的 `sha256:` 摘要，并精确匹配摘要及 packet 路径。`evidence_date` 是本次范围证据的观察日期，须不早于 binding 所绑定的权威裁决日期；相同或较晚日期可接受，较早日期拒绝。该 binding 固定 `scope_kind=project_rule`、项目 ID、packet 摘要、完整权威裁决摘要、claims、岗位族、角色、任务族和生命周期。“央企总部、SOE/SOEs、政府部门、某大型国有企业、外资企业”等任何同义改写或手工摘要都不具备完整绑定，因此结构上不能命中。若当前事实说明用户职位名与实际责任不同，`role` 写本轮实际责任并在交接中显形默认转换。
 
 `required` 表示没有匹配单元时，依赖岗位知识的结论不能继续；`optional` 只允许当前专科给清楚标注的通用可逆路径，不允许声称完成岗位适配。
 
@@ -100,13 +100,37 @@ max_units: 1 | 2
 - 命中的单元 ID、版本、得分与可检查匹配理由。
 - 本题最小 `active_injection`：九个专业动作槽、六权映射、风险门与当前 S0/S1/S2 适配。
 - `packet_version=1.3.0` 的可执行交付与机器控制：六权按固定顺序和策略重建，AI 仅可 `propose`；`decide/authorize/execute/verify/accept_risk` 均保留给对应人类主体。三类风险门固定为停止并保留可恢复性、升级到具名有权人、基于证据与 owner 校准。
-- `delivery_requirements` 把唯一当前专科、生命周期、匹配理由、claim→来源坐标、局限、刷新触发器显式交给接收者；active 交付缺任一项即 `E_RK_INERT`。`no_match` 也必须给三条竞争责任分支以及观察者—信号—时点反馈，不能只说“没匹配”。
+- `delivery_requirements` 供接收专科内部校验。active 的实际专业交付物保留唯一专科、生命周期、匹配理由、claim→来源坐标、局限及刷新触发器，缺任一项即 `E_RK_INERT`；聊天可另给日常简述。`no_match` 的完整审计材料保留三条竞争责任分支及观察者—信号—时点反馈。日常答复按下节把机器字段和完整分支留在绑定记录中，只展示影响用户行动的内容。
 - 每个 effect 都有 `authority_effect=false`；`responsibility_context` 与 `trigger_context` 只解释岗位责任/触发条件，不能改变 `policy`，也不进入 Trace 的权威控制正文。
 - 项目命中单元另带 `authority_binding={scope_digest,packet_file,packet_sha256,authority_decided_at}`；独立校验运行包时也必须与请求中的规则摘要逐字一致。内置单元该字段为 `null`。
 - 条件化主张、来源引用、可定位到发布账/项目来源包的 `source_coordinates`、反证、刷新触发器、未知和省略项。
 - `model_prior_fallback=false`、`execution_authorized=false`。
 - `participation_contract`：当前专科必须产出 `unit_id@version → claim/evidence → 专业 effect → 实际交付物字段/逐字片段 → 六权/风险/阶段控制片段 → 验证 → 现实反馈`。
 - `completion_boundary`：包已形成不等于现实问题解决。
+
+### 无匹配答复校验
+
+完整审计答案继续逐项校验 `delivery_requirements` 的原文。日常答复使用独立 `NoMatchDeliveryRecord`：
+
+```json
+{
+  "record_type": "NoMatchDeliveryRecord",
+  "packet_digest": "当前packet去掉generated_at后的规范JSON SHA-256",
+  "answer_sha256": "实际答案UTF-8字节的SHA-256",
+  "audit_text": "含完整delivery_requirements的内部审计文本",
+  "visible_excerpts": {
+    "status": "当前没有匹配的岗位知识。",
+    "limitation": "以下建议尚未经过该岗位知识校准。",
+    "next_action": "实际答案中的具体可撤回动作原文",
+    "feedback": "实际答案中包含观察者、信号和反馈时点的原文",
+    "completion_boundary": "现实效果仍待验证。"
+  }
+}
+```
+
+三个提示字段使用上面的固定短句，动作与反馈必须替换为本题真实片段；所有片段均须出现在实际答案中。内部 `audit_text` 通过原来的完整检查，不能用短答复代替。记录的包摘要由 `canonical_digest(comparable_packet(packet))` 生成，答案摘要按完整原文计算，禁止只对摘录计算。执行 `role_knowledge.py verify-no-match --packet <packet.json绝对路径> --answer <实际答案绝对路径> --record <记录JSON绝对路径>`；完整审计模式省略 `--record`。
+
+冻结日常试跑输出使用 `answer_text`、`trace: null` 和 `delivery_record`；旧的完整审计试跑继续保留原来两个字段，无须改写冻结证据。`no_match` 不生成 `ApplicationTrace`。机械校验检查包、答案与片段绑定及字段完整性；独立评审另核对动作可行性、事实边界和反馈内容。三条分支仅在会改变下一步时向用户展开，未展示的内部内容不得写为已向用户交付。
 
 每个 effect 自带规范 `slot`；`ApplicationTrace` 只引用 `effect_id`，槽位由验证器从包中机械推导，禁止让回答者再手抄一份可能漂移的 `changed_slot`。验证时必须同时提供实际交付物：Trace 固定其 UTF-8 SHA-256，并让专业 effect、permissions、risk_gates、stage_adaptation 各自引用交付物内逐字存在的片段；每个片段还必须包含对应 effect 的原始 `content`，不能用与知识无关的通用段落冒充参与。权限/风险 `content` 只渲染固定机器 policy，不拼入可自由编写的职责/触发语境。包内模板预填具体点状字段路径与 `[[field:<artifact_field>]]` 文本锚点，并把专业效果、机器控制、验证内容和现实反馈内容逐项写进待替换占位符；验证器同时核路径、锚点、片段和 artifact SHA，纯字符串交付不再靠一个“看起来像路径”的值冒充可寻址字段。接收者无需反推隐藏验收口径。验证点和反馈点必须逐字包含这些所选内容。没有实际交付物、只有未来计划或形式字段，只能算 declared/planned，报 `E_RK_INERT`，不能成为 applied。
 

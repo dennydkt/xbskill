@@ -72,7 +72,7 @@ description: 调用受用户配置约束：高自动、中先确认、低须明�
 [{"kind":"rule_scope","value":"sha256:<64位小写摘要>","evidence_date":"2026-08-11","evidence_ref":"knowledge/packets/<packet-id>.json"}]
 ```
 
-`kind` 只能是 `legal_entity / jurisdiction / system_version / rule_scope`。`rule_scope` 同时精确绑定 packet 路径与权威裁决日期；`scope_kind` 固定为 `project_rule`。原始组织标签或其手工摘要没有完整结构绑定，所以“国企、外企、SOE/SOEs、政府部门、某大型国有企业”等类别或同义改写即使漏过友好提示正则，也不能参与岗位知识命中或覆盖。
+`kind` 只能是 `legal_entity / jurisdiction / system_version / rule_scope`。`rule_scope` 的摘要与 packet 路径必须精确匹配，摘要绑定完整权威裁决；`evidence_date` 表示本次范围证据的观察日期，须不早于所绑定的权威裁决日期。相同日期和较晚日期均可，较早日期拒绝；日期较晚不能替代摘要与路径匹配。`scope_kind` 固定为 `project_rule`。原始组织标签或其手工摘要没有完整结构绑定，所以“国企、外企、SOE/SOEs、政府部门、某大型国有企业”等类别或同义改写即使漏过友好提示正则，也不能参与岗位知识命中或覆盖。
 
 `init-project` 生成的 `project_scope_id` 绑定项目解析后的绝对根路径；把整个本地目录复制到另一项目也会响亮失败。项目搬迁后必须在新根重新初始化、重新绑定来源包并重跑证据门，不能沿用旧摘要。
 
@@ -108,7 +108,9 @@ description: 调用受用户配置约束：高自动、中先确认、低须明�
 - `knowledge_requirement=required` 且无匹配：说明当前任务缺少哪类岗位专科知识，并停止依赖该知识的结论；不拿模型记忆冒充已加载知识。
 - `optional` 且无匹配：内部标记为“没有合适的岗位知识”；用户侧以普通语言说明建议尚未经过该岗位知识校准，提供可撤回的下一步。
 
-无论 active 还是 `no_match`，都按包内 `delivery_requirements` 完成内部校验。日常答复只说明这类岗位知识是否适用、建议依赖的条件、主要局限及会改变结论的新证据；用户要求完整审计时，再附唯一专科、生命周期、来源坐标和验证记录。没有匹配时说明缺少哪类专业信息；只有竞争责任解释会改变下一步时，才向用户列出相关分支。内部 Trace 保留所需锚点与观察记录。
+无论 active 还是 `no_match`，都按包内 `delivery_requirements` 完成校验。active 的 Trace 继续绑定实际专业交付物；用户要求日常解释时，可在聊天中给简述，专业交付物仍须通过原校验。`no_match` 的日常答复与内部审计记录分开：记录保留专科、生命周期、三条竞争责任分支及反馈要求，并绑定当前 packet 摘要和实际答案 SHA-256。答案包含适用性与限制说明、具体可撤回动作、观察者及反馈时点；只有竞争责任解释会改变下一步时才展开相关分支。用户要求完整审计时可直接交付含全部审计字段的答案。记录格式与三个简短提示的固定文本见本目录 `references/role-knowledge-protocol.md` 的“无匹配答复校验”；不能把内部记录当成用户已看到的内容。
+
+日常答复校验使用 `scripts/role_knowledge.py verify-no-match --packet <绝对packet.json> --answer <实际答案UTF-8文件> --record <内部记录JSON>`；完整审计答案省略 `--record`，保留原有逐项完整检查。文件缺失、摘要漂移、实际答案缺少声明或对应片段时停止交付。该校验检查完整性和文本绑定，动作可行性、反馈有效性及分支是否影响下一步仍须独立语义复核。
 - 角色、任务族、生命周期或问题信号发生实质变化：旧包失效，重新解析；不能把另一顶岗位帽子的单元沿用。
 - 本地单元与内置单元 ID 冲突、来源包失效或关键边界冲突：报错并停止受影响结论。
 
@@ -244,6 +246,10 @@ description: 调用受用户配置约束：高自动、中先确认、低须明�
 6. 是否给出当前产物边界与下一现实反馈点，没有把包生成写成现实问题已解决？
 
 `validate`、`resolve`、独立行为试跑任一失败都不得声称知识已激活。来源过期、现实反复证伪、角色边界变化、反指标游戏或验证结果恶化时，将单元降为 `stale`/`rejected`，回到补充流程；不得静默换成模型先验。
+
+
+## 行业研究与文献评选
+行业或跨行业岗位知识扩充时，先读 ../xbskill/references/industry-context.md、industry-survey.md 与 literature-selection.md（后两项同在 xbskill/references）。按中国业务事实选择任务，研究书目只作 candidate。文献评分和共同协议测试均不能替代本 Skill 的专业单元激活、来源固定及独立外测。未覆盖的岗位保持 other，禁止按相似名称强行映射到已激活族。
 
 ## 使用疑问
 

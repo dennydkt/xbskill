@@ -1,7 +1,7 @@
 {
   "project": "xbskill",
-  "version": "1.28.1",
-  "source_commit": "c4b1f38c0a6b1384362174acc9b9dd02df98bc22",
-  "built_at_utc": "2026-11-20T06:42:43+00:00",
+  "version": "1.29.1",
+  "source_commit": "db3ff41fe79d5cbd4dae98b92913e0ec3b001d44",
+  "built_at_utc": "2026-11-21T02:58:04+00:00",
   "builder": "xbskill-public-release-builder"
 }

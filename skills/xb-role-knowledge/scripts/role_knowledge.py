@@ -2112,7 +2112,12 @@ def validate_frozen_evidence_replay(
         if canonical_digest(comparable_packet(packet)) != canonical_digest(comparable_packet(expected_case["packet"])):
             fail("E_TEST_GATE", f"blind answer {record['id']} packet does not reproduce from current candidate units")
         output = frozen_json(record["output_text"], f"evidence {record['id']}.output_text")
-        exact_fields(output, {"answer_text", "trace"}, f"blind answer {record['id']}.output")
+        output_fields = {"answer_text", "trace"}
+        if "delivery_record" in output:
+            output_fields.add("delivery_record")
+            if packet["status"] != "no_match":
+                fail("E_TEST_GATE", "delivery_record is only valid for no_match answers")
+        exact_fields(output, output_fields, f"blind answer {record['id']}.output")
         answer_text = nonempty_string(output["answer_text"], f"blind answer {record['id']}.answer_text")
         if packet["status"] == "active":
             if not isinstance(output["trace"], dict):
@@ -2121,7 +2126,7 @@ def validate_frozen_evidence_replay(
         else:
             if output["trace"] is not None:
                 fail("E_TEST_GATE", f"no_match blind answer {record['id']} must not claim an ApplicationTrace")
-            validate_no_match_delivery(packet, answer_text)
+            validate_no_match_delivery(packet, answer_text, output.get("delivery_record"))
         current_answers[record["id"]] = (record, case, output)
 
     for record in records.values():
@@ -2641,11 +2646,52 @@ def validate_active_delivery(packet: dict[str, Any], artifact_text: str) -> None
     )
 
 
-def validate_no_match_delivery(packet: dict[str, Any], answer_text: str) -> None:
+def validate_no_match_delivery(
+    packet: dict[str, Any], answer_text: str, delivery_record: dict[str, Any] | None = None,
+) -> None:
+    """Validate an audit answer, or a concise answer bound to a separate audit record.
+
+    Existing frozen audit answers retain their strict checks. A daily answer keeps
+    machine metadata in a hash-bound record while exposing the material limits,
+    next action and feedback. Human review still checks the meaning of excerpts.
+    """
     validate_role_packet(packet)
     if packet["status"] != "no_match":
         fail("E_RK_INERT", "no-match delivery validation requires a no_match RoleKnowledgePacket")
     text = material_string(answer_text, "no_match answer_text")
+    if delivery_record is not None:
+        if not isinstance(delivery_record, dict):
+            fail("E_RK_INERT", "no_match delivery_record must be an object")
+        exact_fields(delivery_record, {
+            "record_type", "packet_digest", "answer_sha256", "audit_text", "visible_excerpts",
+        }, "no_match delivery_record")
+        if delivery_record["record_type"] != "NoMatchDeliveryRecord":
+            fail("E_RK_INERT", "invalid no_match delivery record type")
+        if delivery_record["packet_digest"] != canonical_digest(comparable_packet(packet)):
+            fail("E_RK_INERT", "no_match delivery record belongs to a different packet")
+        if delivery_record["answer_sha256"] != hashlib.sha256(answer_text.encode("utf-8")).hexdigest():
+            fail("E_RK_INERT", "no_match delivery record does not bind the actual answer")
+        excerpts = delivery_record["visible_excerpts"]
+        if not isinstance(excerpts, dict):
+            fail("E_RK_INERT", "visible_excerpts must be an object")
+        exact_fields(excerpts, {"status", "limitation", "next_action", "feedback", "completion_boundary"},
+                     "no_match visible_excerpts")
+        notices = {
+            "status": "当前没有匹配的岗位知识。",
+            "limitation": "以下建议尚未经过该岗位知识校准。",
+            "completion_boundary": "现实效果仍待验证。",
+        }
+        for field, notice in notices.items():
+            if excerpts[field] != notice:
+                fail("E_RK_INERT", f"no_match visible {field} must use its declared notice")
+        for field, excerpt in excerpts.items():
+            material_string(excerpt, f"no_match visible {field}")
+            require_delivery_text(text, excerpt, f"no_match visible {field}")
+        if excerpts["next_action"] == excerpts["feedback"] or any(
+            excerpts[field] in notices.values() for field in ("next_action", "feedback")
+        ):
+            fail("E_RK_INERT", "no_match action and feedback require distinct substantive excerpts")
+        text = material_string(delivery_record["audit_text"], "no_match internal audit_text")
     requirements = packet["delivery_requirements"]
     routing = requirements["routing"]
     require_delivery_text(text, routing["current_specialist"], "no_match routing.current_specialist")
@@ -2923,6 +2969,19 @@ def cmd_verify_trace(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_verify_no_match(args: argparse.Namespace) -> int:
+    packet = read_json(absolute_path(args.packet, "--packet"))
+    answer_path = absolute_path(args.answer, "--answer")
+    try:
+        answer = answer_path.read_bytes().decode("utf-8")
+    except (OSError, UnicodeError) as exc:
+        fail("E_IO", f"cannot read answer {answer_path}: {exc}")
+    record = read_json(absolute_path(args.record, "--record")) if args.record else None
+    validate_no_match_delivery(packet, answer, record)
+    print(f"NO_MATCH_DELIVERY_VALID answer={answer_path} mode={'daily' if record else 'audit'}")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=__doc__)
     commands = root.add_subparsers(dest="command", required=True)
@@ -2941,6 +3000,10 @@ def parser() -> argparse.ArgumentParser:
     trace.add_argument("--trace", required=True)
     trace.add_argument("--artifact", required=True)
     trace.add_argument("--project-root")
+    no_match = commands.add_parser("verify-no-match", help="verify daily or full audit no-match delivery")
+    no_match.add_argument("--packet", required=True)
+    no_match.add_argument("--answer", required=True)
+    no_match.add_argument("--record", help="hash-bound internal record for a concise daily answer")
     return root
 
 
@@ -2955,6 +3018,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_init_project(args)
         if args.command == "verify-trace":
             return cmd_verify_trace(args)
+        if args.command == "verify-no-match":
+            return cmd_verify_no_match(args)
         fail("E_USAGE", f"unsupported command: {args.command}")
     except RoleKnowledgeError as exc:
         print(f"ERROR {exc.code}: {exc.message}", file=sys.stderr)

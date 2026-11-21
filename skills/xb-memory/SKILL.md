@@ -34,7 +34,7 @@ description: 调用受用户配置约束：高自动、中先确认、低须明�
 
 1. **抽取**：读取当前可见会话与已授权附件，先列实体候选，再列断言。每个断言都绑定会话 ID、轮次、角色和最小证据片段；无法定位来源的内容不进入长期本体。
 2. **消歧**：优先复用已有实体 ID。名称相同只生成候选；指代不明时实体状态写 `needs_identity`，相关断言保持 `candidate`。只有明确同一性证据或用户确认后才能使用 `same_as`。
-3. **分账**：区分 `user_statement`、`observable_event`、`assistant_inference`、`user_decision` 与 `artifact_evidence`。助手推断、因果泛化和人物/公司稳定特征只能进入候选态；用户确认或符合专科证据门后才能激活。
+3. **证据分类**：区分 `user_statement`、`observable_event`、`assistant_inference`、`user_decision` 与 `artifact_evidence`。助手推断、因果泛化和人物/公司稳定特征先进入候选态。用户明确确认或新增证据通过专科证据要求后，创建新 ID 的断言，按实际新来源选择 `user_statement`、`observable_event` 等证据类型，绑定逐字新证据及真实轮次，并用 `supersedes` 指向原候选；只有新断言通过身份、来源、时效与授权校验后才可标 `active`。原 `assistant_inference` 保留原 ID、证据与非 active 状态，禁止原地改类型或直接激活；没有新证据时继续保留候选。
 4. **时间与范围**：记录 `observed_at`、`valid_from`、`valid_until`、项目作用域和推翻条件。状态、目标、决定和关系变化时追加新断言，通过 `supersedes` 指向旧断言，保留当时证据。
 5. **敏感门**：`restricted` 断言默认 `session_only`。用户另行明确同意敏感长期保存后，才允许写入长期本体；凭据与私钥模式始终拒绝。
 6. **写入**：`xb-save` 提供 schema 2 bundle；事务写入器同时保存 transcript、session、`ontology.json`、本体存储、索引、分类投影和 progress。任何一步失败都回滚整次保存。
