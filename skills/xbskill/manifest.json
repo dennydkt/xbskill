@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.29.2",
+  "version": "1.29.3",
   "files": {
     "xb-action/agents/openai.yaml": "59ea42349e520bea7dbeaceb40a38d975d8d3f46721ea532021f4ab19b5b97a8",
     "xb-action/SKILL.md": "0a5d33eed751b7f7fda897de7b15980c90bf41530ea00e47a52775a438904ebd",
@@ -165,7 +165,7 @@
     "xb-writing/agents/openai.yaml": "30577b725ceddb74df1f31e42a5b298c4cbd03193f5b25208ee400dc62802fa3",
     "xb-writing/SKILL.md": "745430061edf202f4b25191204e443a78b5e01dfb4e9b80ba529b2dac3f7a5d1",
     "xbskill/.gitignore": "df739b063be489b8076b444db3ece24a5602eed0fde7062dbd0cd55bdba1792b",
-    "xbskill/agents/openai.yaml": "2ee91fec96a526a1a43970576dd1a9c4cc50d85160e86090eaa5e61c02b3a2bc",
+    "xbskill/agents/openai.yaml": "6b029058e350a90d4a4d91fca273182b6c46ef3dfd16af00179ab3936e60dc05",
     "xbskill/references/agency-model.md": "5e6745d2dc9f5a18890e8bdfb726534ef85658b8eb92700e000ae34b1432a53c",
     "xbskill/references/answer-format.md": "dede9cfc4f5804699e373e3cbc735cfbec3070e9298f7b85e5fb32f75ccc6c8d",
     "xbskill/references/capability-model.md": "7f21877c0212df50e5f6aa9b067c0041cccdd37c3e53d790e3b2e4d58f23dd32",
@@ -312,7 +312,7 @@
     "xbskill/scripts/test_manifest_recovery.py": "4d46692b8c9a99eba108b89e41f5d56a88b1195f8c3a0db03abc24402b26817e",
     "xbskill/scripts/test_workplace_evidence.py": "c891942ee2a7edea66e93efc2c2bc0a9ee72a7277ec0f1776ad574dc3685a250",
     "xbskill/scripts/workplace-evidence.py": "793cb9b4005f182af702d59f4814acf4e2f19d32a73dafc545e4eaecb92291d8",
-    "xbskill/SKILL.md": "e454366f4ee2fbe561643a1fd8b0a796ba3e0f6c4889ce60d217a5718e8c542e",
-    "xbskill/VERSION": "dec4e2d90e051e5c87060cbd6adc3587d13341455a6da0e7b8006219d622f144"
+    "xbskill/SKILL.md": "eab96ca28d35a1fb8d6dc7873d5f6b29ca6a60531a9285152374bac0c92b4600",
+    "xbskill/VERSION": "b40709bf8afe2ff11917539e49632e2034af5033a547591f8e01d67e1ec0add8"
   }
 }
