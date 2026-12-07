@@ -38,6 +38,7 @@
 | 需求反复变化 | `xb-goal` | 多方利益冲突 → `xb-stakeholder` |
 | 同时来五个紧急任务 | `xb-decision` | 已排好但完全启动不了 → `xb-action` |
 | 项目不知道从哪开始 | `xb-plan` | 目标本身模糊 → `xb-goal` |
+| 跨人交付需确认授权、任务接收、资料范围或验收 | `xb-teamwork` | 只需项目拆解或排期 → `xb-plan` |
 | 进度总延期 | `xb-plan` | 根因不明 → `xb-analysis` |
 | 外部依赖一直不交 | `xb-talk` | 涉多部门权责 → `xb-stakeholder` |
 | 临时插单挤掉原计划 | `xb-upward` | 需要明确拒绝 → `xb-boundary` |

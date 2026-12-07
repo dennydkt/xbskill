@@ -1,0 +1,4 @@
+interface:
+  display_name: "xb-teamwork 子技能｜跨人共同交付"
+  short_description: "厘清多人协作中的共同结果、授权分派、资料边界、任务交接和验收"
+  default_prompt: "使用 $xb-teamwork 帮我确认这项跨人交付的授权、交接和验收接口。"

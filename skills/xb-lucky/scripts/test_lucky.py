@@ -54,7 +54,7 @@ def static_checks() -> None:
         require(phrase in ledger, f"source ledger misses {phrase}")
     require("MIT License" in notices and "Copyright (c) 2026 紫微研究" in notices, "MIT attribution missing")
     require("`xb-lucky`" in routing and "调起声明卡" in shell, "root route or consent gate missing")
-    require("40 个专科" in guide and "41 个公开 Skill" in guide, "public skill count stale")
+    require("42 个专科" in guide and "43 个公开 Skill" in guide, "public skill count stale")
 
     dataset = load_dataset_module()
     require("health" not in dataset.ALLOWED_TOPICS, "dataset health topic is exposed")

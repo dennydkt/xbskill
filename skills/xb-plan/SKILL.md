@@ -1,6 +1,6 @@
 ---
 name: xb-plan
-description: 调用受用户配置约束：高自动、中先确认、低须明确开启；用户指定其他技能时禁止接管。把明确目标拆成可执行项目计划，覆盖交付物、责任人、依赖、时间、风险和检查点。用于排期、项目启动、任务拆解、多人协作、进度失控。触发：$xb-plan、帮我拆计划、怎么推进、排个时间表。
+description: 调用受用户配置约束：高自动、中先确认、低须明确开启；用户指定其他技能时禁止接管。把明确目标拆成可执行项目计划，覆盖交付物、责任人、依赖、时间、风险和检查点。用于项目启动、工作拆解、排期、多人项目计划、依赖风险与进度复盘。涉及参与者授权、任务接收、资料交接或验收协调时，使用 `xb-teamwork`。触发：$xb-plan、帮我拆计划、怎么推进、排个时间表、项目工作包。
 ---
 
 # xb-plan：可执行计划
@@ -8,6 +8,10 @@ description: 调用受用户配置约束：高自动、中先确认、低须明�
 调用前先读 `../xbskill/references/interaction-settings.md`，按用户已选调用强度和保存提示执行；仅点名外部技能或拒绝 XB 时退出，明确联合调用按共享协议保留收尾与保存。未初始化时只允许配置、说明与用户主动保存；即时安全支持优先，禁止代选。
 
 直调契约：还必须读取 `../xbskill/references/contracts.md` 与 `../xbskill/references/resolution-standard.md`；缺失时停止，不得把排期完成写成现实交付已经发生。
+
+## 与 xb-teamwork 的分工
+
+本专科处理项目计划、工作包、容量、排期、依赖和风险。用户要求推进参与者之间的授权确认、任务或资料交接、任务接收与验收时，转用 `xb-teamwork`；需要项目计划的协作任务仅保留服务于当前交接的计划内容。
 
 前置：读取 `../xbskill/references/goal-help-model.md`、`../xbskill/references/agency-model.md`、`../xbskill/references/context-protocol.md` 与 `../xbskill/references/intellectual-capabilities.md`。任一文件缺失时报告精确路径并停止本专科，不得凭记忆补造理论镜头。目标若不可验收或选择门尚未通过，不要用假目标或坏目标硬排期。G2/G5 计划必须加载相关公司权责与人物约束。岗位生命周期会改变工作包、接口或决定门时，再读取 `../xbskill/references/role-context-model.md` 和 `../xbskill/references/data-work-specialties.md`、`../xbskill/references/product-rd-specialties.md`、`../xbskill/references/function-work-specialties.md` 中的一套；不因职业名同时加载全部。
 

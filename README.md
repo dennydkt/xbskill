@@ -4,7 +4,7 @@
 
 让 AI 逐渐了解你的工作和习惯，帮你写文档、处理数据、减少重复劳动。
 
-[![Version](https://img.shields.io/badge/version-1.29.3-2563EB.svg?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-1.30.0-2563EB.svg?style=flat-square)](VERSION)
 [![skills.sh](https://skills.sh/b/dennydkt/xbskill)](https://skills.sh/b/dennydkt/xbskill)
 [![License](https://img.shields.io/badge/license-AGPL%20%2B%20CC%20BY--NC--SA-16A34A.svg?style=flat-square)](LICENSE)
 
@@ -26,7 +26,7 @@
 
 ### 支持 Skills 的其他工具
 
-通过 Skills CLI 安装需要 Node.js 22.20 或更高版本。macOS / Linux 推荐安装全部 42 个 Skill：
+通过 Skills CLI 安装需要 Node.js 22.20 或更高版本。macOS / Linux 推荐安装全部 43 个 Skill：
 
 ```bash
 DISABLE_TELEMETRY=1 npx -y skills add dennydkt/xbskill -g --all
@@ -97,7 +97,7 @@ $xbskill 读回我上次保存的工作进度，继续处理这个问题。
 
 ## 子 Skill 说明书
 
-完整套件包含 42 个 Skill。用户明确要求查看时，Agent 从 [使用手册](skills/xbskill/references/user-guide.md) 的专科速查定位，再读取对应 `SKILL.md` 说明输入、产物和边界。用户只发任务或选择配置时，直接推进该任务或配置。
+完整套件包含 43 个 Skill。用户明确要求查看时，Agent 从 [使用手册](skills/xbskill/references/user-guide.md) 的专科速查定位，再读取对应 `SKILL.md` 说明输入、产物和边界。用户只发任务或选择配置时，直接推进该任务或配置。
 
 配置入口是 `$xb-config`，主入口是 `$xbskill`；完整目录按需展开。
 

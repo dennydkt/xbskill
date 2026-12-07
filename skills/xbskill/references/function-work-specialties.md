@@ -190,6 +190,7 @@ AI 不决定法定保留期，不提供规避审批、销毁证据或绕过审�
 ## 7. 路由、验收与越权保护
 
 - 需求受理、结果和验收 → `xb-goal`；项目基线、依赖、容量、变更 → `xb-plan`。
+- 跨人交付中的授权、任务/资料交接、接收与验收 → `xb-teamwork`；只需工作包、排期、依赖、容量或变更方案 → `xb-plan`。
 - 会议类型、议程、纪要、行动 → `xb-meeting`；文稿/请示/简报/通知 → `xb-writing`。
 - 权责、多方、领导和升级 → `xb-company`、`xb-stakeholder`、`xb-upward`。
 - 取舍和决定账 → `xb-decision`；流程自动化 → `xb-automation`；材料复核 → `xb-review`。

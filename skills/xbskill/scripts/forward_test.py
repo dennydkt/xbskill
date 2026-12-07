@@ -745,7 +745,7 @@ def main() -> int:
         copy_receiver(source, receiver)
         code, output = capture_validate(receiver)
         require(code == 0, f"clean receiver failed validation:\n{output}")
-        require(len(sm.skill_dirs(receiver)) == 42, "receiver did not discover all 42 skills")
+        require(len(sm.skill_dirs(receiver)) == 43, "receiver did not discover all 43 skills")
         require(not any(receiver.rglob("__pycache__")),
                 "suite validation wrote bytecode caches with receiver-local paths")
         print("PASS clean install and discovery")
@@ -775,7 +775,7 @@ def main() -> int:
         check_interaction_configuration(receiver, sandbox / "config-project")
         check_menu_and_configuration_guide(receiver, sandbox / "menu-guide-project")
         check_community_support_and_frozen_projection(receiver, sandbox / "community-projection")
-        print("PASS global support in 41 entries and strict projection body with mutation rejection")
+        print("PASS global support in 43 skill directories and strict projection body with mutation rejection")
 
         runtime_path = receiver / "xbskill" / "references" / "runtime-compatibility.md"
         runtime_text = runtime_path.read_text(encoding="utf-8")
@@ -953,7 +953,8 @@ def main() -> int:
             "fixtures": "F727E8B501708AF9FA6A1D067999FDC8C1FFC51E2A1AC9E19E4926CF521914E6",
             "answers": "E2736B1076320B1F3790BBF1DB3692CB31680A178914678A4501D20B9B30C59A",
             "review": "C3D34D86B21EB6709C626BCE8BC381D175C2B002E4310DB15BA6CAD65D7D6684",
-            "record": "36FB56C1DFD26E9B112C6006DCC9ADF54A9A192BBB7847FB1A5B88462D0CD378",
+            # 45c1adf generalized one internal-path sentence in this public record; pin the reviewed cleaned bytes.
+            "record": "114FAE4AB8566EE3F809380D7FEF1232B2C4C6A4D0173632782CF4BA6FE6A7A5",
             "skill": "B7C5819FA57B4134215833DBDE4024F9F5EA1EC3BA83D7583A85770F0D580D38",
             "creed": "389215A22826EEF176C9F29D2D5A1002919B4FA77494E7B5E9A82291CFE1F161",
         }
@@ -2981,9 +2982,23 @@ def main() -> int:
                 "xb-ai-native exposes an internal no_match status in ordinary feedback")
         routing_text = (receiver / "xbskill" / "references" / "routing.md").read_text(encoding="utf-8")
         guide_text = (receiver / "xbskill" / "references" / "user-guide.md").read_text(encoding="utf-8")
+        teamwork_text = (receiver / "xb-teamwork" / "SKILL.md").read_text(encoding="utf-8")
+        plan_text = (receiver / "xb-plan" / "SKILL.md").read_text(encoding="utf-8")
+        require("| 项目计划拆解、排期、责任人、容量、依赖与风险；当前诉求是形成计划 |" in routing_text,
+                "xb-plan route does not state its plan-only boundary")
+        require("| 多人交付需协调授权、任务或资料交接、接收、验收与反馈 |" in routing_text,
+                "xb-teamwork route is missing its cross-person handoff boundary")
+        require("## 与 xb-teamwork 的分工" in plan_text and "任务接收与验收" in plan_text,
+                "xb-plan does not hand coordination requests to xb-teamwork")
+        require("用户当前只需要形成项目目标拆解" in teamwork_text and "使用 `xb-plan`" in teamwork_text,
+                "xb-teamwork does not route plan-only requests to xb-plan")
+        require("42 个专科" in guide_text and "43 个公开 Skill" in guide_text and
+                "| 多人交付需确认授权、任务或资料交接、接收与验收 | `xb-teamwork` |" in guide_text,
+                "user guide count or xb-teamwork entry is stale")
+        print("PASS xb-teamwork and xb-plan route boundary, user-guide count, and menu entry")
         require("被要求承担缺少依据的责任" in routing_text and "`xb-anti-blame`" in routing_text,
                 "xb-anti-blame is missing from the main route")
-        require("40 个专科" in guide_text and "41 个公开 Skill" in guide_text,
+        require("42 个专科" in guide_text and "43 个公开 Skill" in guide_text,
                 "user guide public skill count is stale")
         print("PASS anti-blame interaction, evidence, responsibility partition, route, and safety boundaries")
         print("PASS white-box rewrite, three-part reuse argument, nineteen-case regression, and X13-X19 release evidence are wired")
@@ -3129,7 +3144,7 @@ def main() -> int:
         require(local.read_text(encoding="utf-8") == "receiver-owned patch\n", "rollback lost LOCAL patch")
         print("PASS backup rollback restores exact pre-update suite")
 
-    print(f"SUMMARY receiver tests passed (41 public skills) elapsed={time.perf_counter() - test_started:.1f}s")
+    print(f"SUMMARY receiver tests passed (43 total skill directories: xbskill + 42 specialists) elapsed={time.perf_counter() - test_started:.1f}s")
     return 0
 
 

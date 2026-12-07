@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,8 +89,20 @@ def main() -> None:
     skill_dirs = sorted(
         path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")
     )
-    if len(skill_dirs) != 42:
-        fail(f"expected 42 public skills, found {len(skill_dirs)}")
+    manifest_skill_dirs = sorted(
+        PurePosixPath(relative).parts[0]
+        for relative in manifest.get("files", {})
+        if len(PurePosixPath(relative).parts) == 2
+        and PurePosixPath(relative).parts[1] == "SKILL.md"
+    )
+    if skill_dirs != manifest_skill_dirs:
+        missing_from_release = sorted(set(manifest_skill_dirs) - set(skill_dirs))
+        missing_from_manifest = sorted(set(skill_dirs) - set(manifest_skill_dirs))
+        fail(
+            "public skill directories disagree with manifest: "
+            f"missing_from_release={missing_from_release}; "
+            f"missing_from_manifest={missing_from_manifest}"
+        )
 
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts:

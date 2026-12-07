@@ -4,7 +4,7 @@
 
 ## 1. xbskill 是什么
 
-xbskill（快点下班工作系统）是一套站在脑力工作者一侧的工作生存与选择系统，由 1 个唯一入口（`xbskill`）和 40 个专科（`xb-*`）组成，共 41 个公开 Skill，整体发布、整体安装。
+xbskill（快点下班工作系统）是一套站在脑力工作者一侧的工作生存与选择系统，由 1 个唯一入口（`xbskill`）和 42 个专科（`xb-*`）组成，共 43 个公开 Skill，整体发布、整体安装。
 
 它的北极星：帮助你在可接受的身心与伦理成本下完成必要结果，同时保留或增加理解、能力、边界和选择权。最大化产出本身没有作为目标。
 
@@ -21,7 +21,7 @@ xbskill（快点下班工作系统）是一套站在脑力工作者一侧的工�
 
 依赖按功能分层：通过 Skills CLI 安装需要 Node.js 22.20+；套件校验、`xb-save`、`xb-memory`、`xb-knowledge` 与 `xb-role-knowledge` 需要 Python 3.10+；其余纯文本专科没有 Python 或 Node.js 依赖。`xb-lucky` 只在实际排盘时需要 Node.js 和用户另行授权安装的 `iztro` 2.6.3；数据集不随包安装。完整平台规则见 `runtime-compatibility.md`。
 
-1. 将发布包里 `skills/` 下的 41 个目录作为完整套件复制到目标工具的 Skill 发现根（如 `.agents/skills/`、`.claude/skills/` 等）；`xbskill` 与所有 `xb-*` 必须保持同级。
+1. 将发布包里 `skills/` 下的 43 个目录作为完整套件复制到目标工具的 Skill 发现根（如 `.agents/skills/`、`.claude/skills/` 等）；`xbskill` 与所有 `xb-*` 必须保持同级。
 2. 按平台解析 Python 3.10+，再在套件根目录运行校验：
 
    ```bash
@@ -102,7 +102,8 @@ $xbskill 领导PUA我，我该怎么办
 | 场景 | 专科 |
 |------|------|
 | 需求模糊、完成标准不清 | `xb-goal` |
-| 项目拆解、排期、依赖风险 | `xb-plan` |
+| 项目计划拆解、排期、依赖风险 | `xb-plan` |
+| 多人交付需确认授权、任务或资料交接、接收与验收 | `xb-teamwork` |
 | 邮件、方案、制度、说明文档 | `xb-writing` |
 | PPT、述职、提案、答辩 | `xb-presentation` |
 | 会前准备、主持、纪要 | `xb-meeting` |
